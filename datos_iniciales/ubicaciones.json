@@ -1,0 +1,20 @@
+[
+  {
+    "codigo_ubicacion": 100,
+    "nombre_ubicacion": "Unidad de Cuidados Intensivos",
+    "piso": 3,
+    "telefono": "6044441000"
+  },
+  {
+    "codigo_ubicacion": 101,
+    "nombre_ubicacion": "Laboratorio clínico",
+    "piso": 1,
+    "telefono": "6044441010"
+  },
+  {
+    "codigo_ubicacion": 300,
+    "nombre_ubicacion": "Quirófano principal",
+    "piso": 2,
+    "telefono": "6044441020"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "codigo_responsable": 200,
+    "nombre": "Laura",
+    "apellido": "Gómez Restrepo",
+    "documento_identidad": "43125678",
+    "cargo": "Ingeniera biomédica"
+  },
+  {
+    "codigo_responsable": 201,
+    "nombre": "Andrés",
+    "apellido": "Camacho Ruiz",
+    "documento_identidad": "71234567",
+    "cargo": "Médico intensivista"
+  },
+  {
+    "codigo_responsable": 210,
+    "nombre": "Natalia",
+    "apellido": "Pérez Muñoz",
+    "documento_identidad": "1032456789",
+    "cargo": "Tecnóloga biomédica"
+  }
+]
