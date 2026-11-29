@@ -1,10 +1,15 @@
 """Diseño de formularios y captura de entidades del sistema."""
 import crud_db
-from validaciones import leer_entero, leer_entero_opcional, leer_texto
+from validaciones.entradas import leer_entero, leer_entero_opcional, leer_texto
 
 
 def seleccionar_relacion(coleccion: str) -> int:
-    """Muestra opciones y solicita un código existente. Args: coleccion. Returns: código."""
+    '''
+    Autor:
+    seleccionar_relacion
+    Lista los códigos y nombres disponibles en la colección relacionada y solicita
+    un código válido. Devuelve el código seleccionado.
+    '''
     if coleccion == "responsables":
         campos = ["codigo_responsable", "nombre", "apellido"]
         campo_codigo = "codigo_responsable"
@@ -26,12 +31,31 @@ def seleccionar_relacion(coleccion: str) -> int:
         print("Código inexistente; elija uno de la lista.")
 
 
+def leer_codigo_nuevo(coleccion: str, etiqueta: str) -> int:
+    '''
+    Autor:
+    leer_codigo_nuevo
+    Pide un código positivo y consulta la colección para comprobar que no esté ocupado.
+    Repite la solicitud mientras el código ya exista y devuelve el primero disponible.
+    '''
+    while True:
+        codigo = leer_entero(f"{etiqueta}: ", 1)
+        if crud_db.buscar(coleccion, codigo) is None:
+            return codigo
+        print(f"El código {codigo} ya existe. Ingrese uno diferente.")
+
+
 def crear_documento(coleccion: str) -> dict:
-    """Captura los campos de una nueva entidad. Args: coleccion. Returns: documento."""
+    '''
+    Autor:
+    crear_documento
+    Captura los datos requeridos para crear un equipo, responsable o ubicación.
+    Verifica primero que la clave primaria sea nueva y devuelve el documento completo.
+    '''
     if coleccion == "equipos":
         return {
+            "numero_activo": leer_codigo_nuevo("equipos", "Número activo"),
             "serial": leer_texto("Serial: "),
-            "numero_activo": leer_entero("Número activo: ", 1),
             "nombre_equipo": leer_texto("Nombre del equipo: "),
             "marca": leer_texto("Marca: "),
             "codigo_ubicacion": seleccionar_relacion("ubicaciones"),
@@ -39,22 +63,27 @@ def crear_documento(coleccion: str) -> dict:
         }
     if coleccion == "responsables":
         return {
-            "codigo_responsable": leer_entero("Código del responsable: ", 1),
+            "codigo_responsable": leer_codigo_nuevo("responsables", "Código del responsable"),
             "nombre": leer_texto("Nombre: "),
             "apellido": leer_texto("Apellido: "),
             "documento_identidad": leer_texto("Documento: "),
             "cargo": leer_texto("Cargo: "),
         }
     return {
-        "codigo_ubicacion": leer_entero("Código de ubicación: ", 1),
+        "codigo_ubicacion": leer_codigo_nuevo("ubicaciones", "Código de ubicación"),
         "nombre_ubicacion": leer_texto("Nombre de ubicación: "),
         "piso": leer_entero("Piso: ", 0),
         "telefono": leer_texto("Teléfono: "),
     }
 
 
-def _capturar_campos_texto(campos: list[tuple[str, str]], actual: dict) -> dict:
-    """Solicita cambios en campos de texto. Args: campos y actual. Returns: cambios."""
+def capturar_campos_texto(campos: list[tuple[str, str]], actual: dict) -> dict:
+    '''
+    Autor:
+    capturar_campos_texto
+    Recorre los campos de texto configurados y solicita los valores nuevos.
+    Omite los campos vacíos para conservar los valores actuales y devuelve los cambios.
+    '''
     cambios = {}
     for nombre_campo, etiqueta in campos:
         valor_actual = actual.get(nombre_campo, "")
@@ -65,9 +94,15 @@ def _capturar_campos_texto(campos: list[tuple[str, str]], actual: dict) -> dict:
 
 
 def capturar_cambios(coleccion: str, actual: dict) -> dict:
-    """Solicita campos que se actualizarán. Args: colección y documento actual. Returns: cambios."""
+    '''
+    Autor:
+    capturar_cambios
+    Solicita las modificaciones disponibles para el tipo de registro indicado.
+    En equipos permite cambiar también las relaciones; en ubicaciones permite cambiar el piso.
+    Devuelve únicamente los campos que el usuario desea actualizar.
+    '''
     if coleccion == "equipos":
-        cambios = _capturar_campos_texto(
+        cambios = capturar_campos_texto(
             [("serial", "Serial"), ("nombre_equipo", "Nombre del equipo"), ("marca", "Marca")],
             actual,
         )
@@ -81,7 +116,7 @@ def capturar_cambios(coleccion: str, actual: dict) -> dict:
         if coleccion == "responsables"
         else [("nombre_ubicacion", "Nombre"), ("telefono", "Teléfono")]
     )
-    cambios = _capturar_campos_texto(campos, actual)
+    cambios = capturar_campos_texto(campos, actual)
     if coleccion == "ubicaciones":
         piso = leer_entero_opcional(
             f"Piso [{actual.get('piso', '')}] (Enter para conservar): ", minimo=0

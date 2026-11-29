@@ -1,0 +1,48 @@
+"""Muestra y ejecuta las opciones del menú de ubicaciones."""
+from operaciones.registros import actualizar, buscar, crear, eliminar, listar_todos
+from validaciones.entradas import leer_opcion
+
+
+def mostrar_menu_ubicaciones() -> None:
+    '''
+    Autor:
+    mostrar_menu_ubicaciones
+    Imprime las operaciones disponibles para ubicaciones y la opción para volver
+    al menú principal.
+    '''
+    print("\n===== GESTIÓN DE UBICACIONES =====")
+    print("1. Ingresar registro")
+    print("2. Actualizar registro")
+    print("3. Buscar registro")
+    print("4. Ver todos los registros")
+    print("5. Eliminar registro")
+    print("6. Volver al menú principal")
+
+
+def ejecutar_menu_ubicaciones() -> None:
+    '''
+    Autor:
+    ejecutar_menu_ubicaciones
+    Mantiene abierto el menú de ubicaciones y ejecuta la operación elegida
+    hasta que la persona decida volver al menú principal.
+    '''
+    while True:
+        mostrar_menu_ubicaciones()
+        opcion = leer_opcion("Seleccione una opción: ", (1, 2, 3, 4, 5, 6))
+
+        if opcion == 6:
+            return
+
+        try:
+            if opcion == 1:
+                crear("ubicaciones")
+            elif opcion == 2:
+                actualizar("ubicaciones")
+            elif opcion == 3:
+                buscar("ubicaciones")
+            elif opcion == 4:
+                listar_todos("ubicaciones")
+            elif opcion == 5:
+                eliminar("ubicaciones")
+        except Exception as error:
+            print(f"No se pudo completar la operación: {error}")

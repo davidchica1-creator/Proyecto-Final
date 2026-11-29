@@ -1,5 +1,33 @@
 [
   {
+    "codigo_responsable": 67,
+    "nombre": "Ana Sofia",
+    "apellido": "Valderrama",
+    "documento_identidad": "147258",
+    "cargo": "Chikistrikis"
+  },
+  {
+    "codigo_responsable": 79,
+    "nombre": "Chocolito",
+    "apellido": "yuyito",
+    "documento_identidad": "102938",
+    "cargo": "Jefe de pitufos"
+  },
+  {
+    "codigo_responsable": 123,
+    "nombre": "David",
+    "apellido": "Chica",
+    "documento_identidad": "6767",
+    "cargo": "Barrendero"
+  },
+  {
+    "codigo_responsable": 159,
+    "nombre": "Dooms",
+    "apellido": "Day",
+    "documento_identidad": "14441",
+    "cargo": "Alambique"
+  },
+  {
     "codigo_responsable": 200,
     "nombre": "Laura",
     "apellido": "Gómez Restrepo",
@@ -19,5 +47,13 @@
     "apellido": "Pérez Muñoz",
     "documento_identidad": "1032456789",
     "cargo": "Tecnóloga biomédica"
+  },
+  {
+    "codigo_responsable": 456,
+    "nombre": "Pepito",
+    "apellido": "Perez",
+    "documento_identidad": "0239809234",
+    "cargo": "Montacarga",
+    "_id": "6b0c7a3fbf4fb2987ee5a1e3"
   }
 ]

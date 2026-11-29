@@ -6,13 +6,17 @@
 # 3. ____________________________________
 
 # Importaciones
-from menus import ejecutar_menu_principal
+from menus.principal import ejecutar_menu_principal
 
 
 # Función principal
 
 def main() -> None:
-    """Inicia la interfaz de menús. Returns: None."""
+    '''
+    Autor:
+    main
+    Inicia la interfaz de consola llamando al menú principal de la aplicación.
+    '''
     ejecutar_menu_principal()
 
 

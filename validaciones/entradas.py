@@ -2,7 +2,12 @@
 
 
 def leer_texto(mensaje: str, permitir_vacio: bool = False) -> str:
-    """Solicita texto. Args: mensaje y permitir_vacio. Returns: texto ingresado."""
+    '''
+    Autor:
+    leer_texto
+    Solicita texto por consola y repite la pregunta si queda vacío cuando no se permite.
+    Devuelve la entrada sin espacios al inicio ni al final.
+    '''
     while True:
         valor = input(f"\n{mensaje}").strip()
         if valor or permitir_vacio:
@@ -11,7 +16,12 @@ def leer_texto(mensaje: str, permitir_vacio: bool = False) -> str:
 
 
 def leer_entero(mensaje: str, minimo: int | None = None) -> int:
-    """Solicita un entero. Args: mensaje y mínimo. Returns: entero validado."""
+    '''
+    Autor:
+    leer_entero
+    Solicita un número entero y vuelve a preguntar si la entrada no es válida
+    o si queda por debajo del mínimo configurado. Devuelve el entero validado.
+    '''
     while True:
         try:
             valor = int(input(f"\n{mensaje}").strip())
@@ -23,7 +33,12 @@ def leer_entero(mensaje: str, minimo: int | None = None) -> int:
 
 
 def leer_entero_opcional(mensaje: str, minimo: int | None = None) -> int | None:
-    """Lee un entero opcional; vacío conserva el dato actual. Args: mensaje y mínimo."""
+    '''
+    Autor:
+    leer_entero_opcional
+    Solicita un entero validado o permite dejar la entrada vacía para conservar el valor.
+    Devuelve el entero ingresado o None si se dejó vacío.
+    '''
     while True:
         entrada = input(f"\n{mensaje}").strip()
         if not entrada:
@@ -38,7 +53,12 @@ def leer_entero_opcional(mensaje: str, minimo: int | None = None) -> int | None:
 
 
 def leer_opcion(mensaje: str, opciones: tuple[int, ...]) -> int:
-    """Lee una opción permitida. Args: mensaje y opciones. Returns: opción válida."""
+    '''
+    Autor:
+    leer_opcion
+    Solicita un número hasta que corresponda a una de las opciones permitidas.
+    Devuelve la opción elegida y validada.
+    '''
     while True:
         opcion = leer_entero(mensaje)
         if opcion in opciones:

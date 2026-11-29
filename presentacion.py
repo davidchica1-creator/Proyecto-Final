@@ -7,7 +7,12 @@ COLUMNAS = {
 
 
 def mostrar_tabla(registros: list[dict], columnas: list[tuple[str, str]]) -> None:
-    """Muestra registros alineados. Args: registros y columnas. Returns: None."""
+    '''
+    Autor:
+    mostrar_tabla
+    Imprime los registros con las columnas indicadas y calcula el ancho necesario
+    para alinear sus títulos y valores. Informa cuando la lista está vacía.
+    '''
     if not registros:
         print("No hay registros para mostrar.")
         return
@@ -15,8 +20,8 @@ def mostrar_tabla(registros: list[dict], columnas: list[tuple[str, str]]) -> Non
         max([len(titulo)] + [len(str(registro.get(campo, ""))) for registro in registros])
         for campo, titulo in columnas
     ]
-    print(" | ".join(titulo.ljust(ancho) for (_, titulo), ancho in zip(columnas, anchos)))
+    print(" | ".join(columna[1].ljust(ancho) for columna, ancho in zip(columnas, anchos)))
     print("-+-".join("-" * ancho for ancho in anchos))
     for registro in registros:
-        valores = [str(registro.get(campo, "")).ljust(ancho) for (campo, _), ancho in zip(columnas, anchos)]
+        valores = [str(registro.get(columna[0], "")).ljust(ancho) for columna, ancho in zip(columnas, anchos)]
         print(" | ".join(valores))
