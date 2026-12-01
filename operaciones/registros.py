@@ -18,7 +18,7 @@ def crear(coleccion: str) -> None:
     Solicita mediante el formulario los datos de un nuevo registro para la colección
     y envía el documento a la capa de persistencia para guardarlo.
     '''
-    guardado, mensaje = crud_db.insertar(coleccion, crear_documento(coleccion))
+    _, mensaje = crud_db.insertar(coleccion, crear_documento(coleccion))
     print(mensaje)
 
 
@@ -39,7 +39,7 @@ def actualizar(coleccion: str) -> None:
     if not cambios:
         print("No se realizaron cambios.")
         return
-    actualizado, mensaje = crud_db.actualizar(coleccion, identificador, cambios)
+    _, mensaje = crud_db.actualizar(coleccion, identificador, cambios)
     print(mensaje)
 
 
@@ -85,5 +85,5 @@ def eliminar(coleccion: str) -> None:
     '''
     campo_clave = CLAVES_PRIMARIAS[coleccion]
     identificador = leer_entero(f"Ingrese {campo_clave} a eliminar: ")
-    eliminado, mensaje = crud_db.eliminar(coleccion, identificador)
+    _, mensaje = crud_db.eliminar(coleccion, identificador)
     print(mensaje)

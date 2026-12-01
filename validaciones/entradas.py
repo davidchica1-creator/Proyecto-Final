@@ -1,6 +1,18 @@
 """Validación y captura segura de entradas de consola."""
 
 
+class EntradaFinalizada(Exception):
+    """Indica que la entrada de consola se cerró y la aplicación debe salir."""
+
+
+def leer_entrada(mensaje: str) -> str:
+    """Lee una línea y convierte el cierre de entrada en una salida controlada."""
+    try:
+        return input(mensaje)
+    except EOFError as error:
+        raise EntradaFinalizada from error
+
+
 def leer_texto(mensaje: str, permitir_vacio: bool = False) -> str:
     '''
     Autor:
@@ -9,7 +21,7 @@ def leer_texto(mensaje: str, permitir_vacio: bool = False) -> str:
     Devuelve la entrada sin espacios al inicio ni al final.
     '''
     while True:
-        valor = input(f"\n{mensaje}").strip()
+        valor = leer_entrada(f"\n{mensaje}").strip()
         if valor or permitir_vacio:
             return valor
         print("El campo no puede quedar vacío.")
@@ -24,7 +36,7 @@ def leer_entero(mensaje: str, minimo: int | None = None) -> int:
     '''
     while True:
         try:
-            valor = int(input(f"\n{mensaje}").strip())
+            valor = int(leer_entrada(f"\n{mensaje}").strip())
             if minimo is None or valor >= minimo:
                 return valor
             print(f"Ingrese un número igual o mayor que {minimo}.")
@@ -40,7 +52,7 @@ def leer_entero_opcional(mensaje: str, minimo: int | None = None) -> int | None:
     Devuelve el entero ingresado o None si se dejó vacío.
     '''
     while True:
-        entrada = input(f"\n{mensaje}").strip()
+        entrada = leer_entrada(f"\n{mensaje}").strip()
         if not entrada:
             return None
         try:

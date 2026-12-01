@@ -47,7 +47,11 @@ def leer_registros(ruta: Path) -> list[dict]:
         return leer_txt(ruta)
     if extension == ".json":
         contenido = json.loads(ruta.read_text(encoding="utf-8-sig"))
-        return contenido if isinstance(contenido, list) else [contenido]
+        if isinstance(contenido, list):
+            return contenido
+        if isinstance(contenido, dict):
+            return [contenido]
+        raise ValueError("el JSON debe contener un objeto o una lista de objetos")
     with ruta.open(encoding="utf-8-sig", newline="") as archivo:
         return list(csv.DictReader(archivo))
 
@@ -59,6 +63,8 @@ def normalizar_equipo(registro: dict, ruta: Path) -> dict:
     Convierte los nombres alternativos de campos al esquema de equipos del proyecto
     y transforma los códigos numéricos a enteros. Devuelve el equipo normalizado.
     '''
+    if not isinstance(registro, dict):
+        raise ValueError("el registro debe ser un objeto JSON")
     return {
         "serial": str(registro.get("serial", "")).strip(),
         "numero_activo": int(registro.get("numero_activo", registro.get("activo"))),

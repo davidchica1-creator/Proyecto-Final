@@ -34,10 +34,15 @@ Cada módulo se mantiene por debajo de 200 líneas para facilitar su lectura.
 ## Instalación y ejecución
 
 1. Instale Python 3.10 o superior.
-2. Abra una terminal en la raíz del proyecto e instale las dependencias: `python -m pip install -r requirements.txt`.
-3. Asegúrese de que el archivo `.env` esté en la raíz del proyecto y contenga `MONGODB_URI` con el URI de conexión a MongoDB. `crud_db.py` lee directamente esa URI del archivo. No comparta el archivo `.env`.
-4. Ejecute `python seed_data.py` para cargar los responsables y ubicaciones desde `datos_iniciales/responsables.json` y `datos_iniciales/ubicaciones.json`, y luego importar los equipos directamente de los archivos `.txt`, `.json` y `.csv` de `equipos/`.
-5. Ejecute `python main.py` para iniciar la aplicación.
+2. Abra una terminal en la raíz del proyecto y cree un entorno virtual: `python -m venv .venv`.
+3. Active el entorno virtual en PowerShell: `.\.venv\Scripts\Activate.ps1`. En macOS o Linux, use `source .venv/bin/activate`.
+4. Instale las dependencias dentro del entorno virtual: `python -m pip install -r requirements.txt`. No las instale en el Python global; si usa una instalación administrada por `uv`, puede crear el entorno con `uv venv .venv` y luego instalar con `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.
+5. En VS Code, seleccione el intérprete `.venv\Scripts\python.exe` mediante **Python: Select Interpreter**. Así el editor ejecutará el proyecto con las dependencias instaladas en ese entorno.
+6. Asegúrese de que exista un archivo `.env` en la raíz del proyecto con la variable `MONGODB_URI` y el URI de conexión a MongoDB, por ejemplo: `MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/...`. `persistencia/configuracion.py` lee esta variable directamente del archivo; no se requiere `python-dotenv`. No comparta el `.env` ni lo incluya en el ZIP.
+7. Ejecute `python seed_data.py` para cargar los responsables y ubicaciones desde `datos_iniciales/responsables.json` y `datos_iniciales/ubicaciones.json`, y luego importar los equipos desde los archivos `.txt`, `.json` y `.csv` de `equipos/`.
+8. Ejecute `python main.py` para iniciar la aplicación. Si MongoDB no está disponible, se usarán los archivos de `datos_locales/`.
+
+Si PowerShell bloquea la activación del entorno virtual, puede ejecutar directamente `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` y `.\.venv\Scripts\python.exe main.py` sin activarlo.
 
 La base se llama `ips_infraestructura`. Los códigos de responsables y ubicaciones de los catálogos coinciden con las referencias de los archivos dentro de `equipos/`. La carga conserva los registros existentes y agrega solo los faltantes; si el número de activo ya existe, lo informa sin duplicarlo.
 

@@ -1,4 +1,5 @@
 """Consultas y cambios CRUD que se ejecutan en MongoDB."""
+import csv
 from typing import Any
 
 from pymongo import ASCENDING
@@ -136,5 +137,5 @@ def reflejar_cambio_local(guardar: Any) -> str | None:
         if isinstance(resultado, tuple) and resultado and resultado[0] is False:
             return f"Aviso: MongoDB guardó el cambio, pero la copia local no se actualizó: {resultado[1]}"
         return None
-    except Exception as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, csv.Error) as error:
         return f"Aviso: MongoDB guardó el cambio, pero la copia local no se actualizó ({error})."

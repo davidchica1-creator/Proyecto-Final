@@ -1,7 +1,7 @@
 """Muestra el menú principal y abre el menú seleccionado."""
 import crud_db
 from persistencia.almacenamiento_local import inicializacion as almacenamiento_inicial
-from validaciones.entradas import leer_opcion
+from validaciones.entradas import EntradaFinalizada, leer_opcion
 
 from menus.equipos import ejecutar_menu_equipos
 from menus.responsables import ejecutar_menu_responsables
@@ -52,7 +52,9 @@ def ejecutar_menu_principal() -> None:
             elif opcion == 4:
                 print("Hasta luego.")
                 return
-    except (RuntimeError, OSError, ValueError, KeyError) as error:
-        print(f"No se pudo iniciar la persistencia: {error}")
+    except EntradaFinalizada:
+        print("La entrada se cerró. Hasta luego.")
+    except Exception as error:
+        print(f"No se pudo iniciar la aplicación ({type(error).__name__}): {error}")
     finally:
         crud_db.cerrar_conexion()

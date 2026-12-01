@@ -1,6 +1,6 @@
 """Muestra y ejecuta las opciones del menú de ubicaciones."""
 from operaciones.registros import actualizar, buscar, crear, eliminar, listar_todos
-from validaciones.entradas import leer_opcion
+from validaciones.entradas import EntradaFinalizada, leer_opcion
 
 
 def mostrar_menu_ubicaciones() -> None:
@@ -44,5 +44,7 @@ def ejecutar_menu_ubicaciones() -> None:
                 listar_todos("ubicaciones")
             elif opcion == 5:
                 eliminar("ubicaciones")
+        except EntradaFinalizada:
+            raise
         except Exception as error:
-            print(f"No se pudo completar la operación: {error}")
+            print(f"No se pudo completar la operación ({type(error).__name__}): {error}")

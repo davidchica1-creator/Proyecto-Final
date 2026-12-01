@@ -88,8 +88,19 @@ def eliminar(nombre: str, identificador: int) -> tuple[bool, str]:
     '''
     Autor:
     eliminar
-    Elimina un registro del almacenamiento seleccionado y devuelve su resultado.
+    Evita eliminar responsables o ubicaciones en uso y delega la operación al
+    almacenamiento activo. Devuelve el resultado y un mensaje.
     '''
+    campos_relacionados = {
+        "responsables": "codigo_responsable",
+        "ubicaciones": "codigo_ubicacion",
+    }
+    campo_relacionado = campos_relacionados.get(nombre)
+    if campo_relacionado and any(
+        equipo.get(campo_relacionado) == identificador for equipo in listar("equipos")
+    ):
+        etiqueta = "responsable" if nombre == "responsables" else "ubicación"
+        return False, f"No se puede eliminar: hay equipos que usan esta {etiqueta}."
     if MODO_LOCAL:
         return almacenamiento_local.eliminar(nombre, identificador)
     return mongodb.eliminar(nombre, identificador)

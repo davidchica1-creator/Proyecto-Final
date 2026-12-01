@@ -63,13 +63,29 @@ def leer_archivo(nombre: str) -> list[dict]:
     ruta = ARCHIVOS[nombre]
     if not ruta.exists():
         return []
-    if ruta.suffix == ".json":
-        return json.loads(ruta.read_text(encoding="utf-8"))
-    if ruta.suffix == ".csv":
-        with ruta.open(encoding="utf-8-sig", newline="") as archivo:
-            registros = list(csv.DictReader(archivo))
-        for registro in registros:
-            registro["codigo_ubicacion"] = int(registro["codigo_ubicacion"])
-            registro["piso"] = int(registro["piso"])
+    try:
+        if ruta.suffix == ".json":
+            registros = json.loads(ruta.read_text(encoding="utf-8"))
+            if not isinstance(registros, list) or not all(isinstance(item, dict) for item in registros):
+                raise ValueError("se esperaba una lista de objetos JSON")
+            return registros
+        if ruta.suffix == ".csv":
+            with ruta.open(encoding="utf-8-sig", newline="") as archivo:
+                registros = list(csv.DictReader(archivo))
+            for registro in registros:
+                registro["codigo_ubicacion"] = int(registro["codigo_ubicacion"])
+                registro["piso"] = int(registro["piso"])
+            return registros
+        registros = [
+            json.loads(linea)
+            for linea in ruta.read_text(encoding="utf-8").splitlines()
+            if linea.strip()
+        ]
+        if not all(isinstance(item, dict) for item in registros):
+            raise ValueError("se esperaba un objeto JSON por línea")
         return registros
-    return [json.loads(linea) for linea in ruta.read_text(encoding="utf-8").splitlines() if linea.strip()]
+    except (OSError, UnicodeError, csv.Error, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+        raise ValueError(
+            f"El archivo local {ruta.name} está dañado o tiene un formato inválido: {error}. "
+            "Se conserva sin modificar; repárelo o restaure una copia de seguridad."
+        ) from error

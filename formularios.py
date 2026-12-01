@@ -1,6 +1,6 @@
 """Diseño de formularios y captura de entidades del sistema."""
 import crud_db
-from validaciones.entradas import leer_entero, leer_entero_opcional, leer_texto
+from validaciones.entradas import leer_entrada, leer_entero, leer_entero_opcional, leer_texto
 
 
 def seleccionar_relacion(coleccion: str) -> int:
@@ -24,8 +24,13 @@ def seleccionar_relacion(coleccion: str) -> int:
         apellido = f" {opcion['apellido']}" if "apellido" in opcion else ""
         print(f"{opcion[campo_codigo]} - {nombre}{apellido}")
     codigos_validos = {opcion[campo_codigo] for opcion in opciones}
+    instruccion = (
+        "Seleccione un responsable escribiendo el código de la lista: "
+        if coleccion == "responsables"
+        else "Seleccione una ubicación escribiendo el código de la lista: "
+    )
     while True:
-        codigo = leer_entero("Seleccione un código de la lista: ")
+        codigo = leer_entero(instruccion)
         if codigo in codigos_validos:
             return codigo
         print("Código inexistente; elija uno de la lista.")
@@ -106,9 +111,9 @@ def capturar_cambios(coleccion: str, actual: dict) -> dict:
             [("serial", "Serial"), ("nombre_equipo", "Nombre del equipo"), ("marca", "Marca")],
             actual,
         )
-        if input("\n¿Cambiar ubicación? (s/N): ").strip().lower() == "s":
+        if leer_entrada("\n¿Cambiar ubicación? (s/N): ").strip().lower() == "s":
             cambios["codigo_ubicacion"] = seleccionar_relacion("ubicaciones")
-        if input("\n¿Cambiar responsable? (s/N): ").strip().lower() == "s":
+        if leer_entrada("\n¿Cambiar responsable? (s/N): ").strip().lower() == "s":
             cambios["codigo_responsable"] = seleccionar_relacion("responsables")
         return cambios
     campos = (
