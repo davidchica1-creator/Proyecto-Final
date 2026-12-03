@@ -7,13 +7,6 @@
     "cargo": "Chikistrikis"
   },
   {
-    "codigo_responsable": 79,
-    "nombre": "Chocolito",
-    "apellido": "yuyito",
-    "documento_identidad": "102938",
-    "cargo": "Jefe de pitufos"
-  },
-  {
     "codigo_responsable": 123,
     "nombre": "David",
     "apellido": "Chica",
@@ -53,7 +46,13 @@
     "nombre": "Pepito",
     "apellido": "Perez",
     "documento_identidad": "0239809234",
-    "cargo": "Montacarga",
-    "_id": "6b0c7a3fbf4fb2987ee5a1e3"
+    "cargo": "Montacarga"
+  },
+  {
+    "codigo_responsable": 512,
+    "nombre": "Responsable",
+    "apellido": "de prueba",
+    "documento_identidad": "51200000",
+    "cargo": "Responsable de equipo de ecografía"
   }
 ]

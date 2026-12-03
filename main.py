@@ -1,10 +1,5 @@
 """Punto de entrada de la aplicación."""
 
-# Cabecera e integrantes del grupo.
-# 1. ____________________________________
-# 2. ____________________________________
-# 3. ____________________________________
-
 # Importaciones
 from menus.principal import ejecutar_menu_principal
 

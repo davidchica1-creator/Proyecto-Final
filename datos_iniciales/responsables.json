@@ -19,5 +19,12 @@
     "apellido": "Pérez Muñoz",
     "documento_identidad": "1032456789",
     "cargo": "Tecnóloga biomédica"
+  },
+  {
+    "codigo_responsable": 512,
+    "nombre": "Responsable",
+    "apellido": "de prueba",
+    "documento_identidad": "51200000",
+    "cargo": "Responsable de equipo de ecografía"
   }
 ]

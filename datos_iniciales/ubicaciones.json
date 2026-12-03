@@ -16,5 +16,11 @@
     "nombre_ubicacion": "Quirófano principal",
     "piso": 2,
     "telefono": "6044441020"
+  },
+  {
+    "codigo_ubicacion": 405,
+    "nombre_ubicacion": "Sala de ecografía",
+    "piso": 4,
+    "telefono": "6044441050"
   }
 ]

@@ -1,3 +1,4 @@
 {"serial": "TAC43567-U", "numero_activo": 856, "nombre_equipo": "Tomografo", "marca": "mindray", "codigo_ubicacion": 100, "codigo_responsable": 200}
+{"serial": "ECO55120-X", "numero_activo": 1042, "nombre_equipo": "Ecografo", "marca": "mindray", "codigo_ubicacion": 405, "codigo_responsable": 512}
 {"serial": "CR85236SER777", "numero_activo": 6001, "nombre_equipo": "COBAS6000", "marca": "ROCHE", "codigo_ubicacion": 300, "codigo_responsable": 201}
 {"serial": "ADS9654S80", "numero_activo": 9876, "nombre_equipo": "ADVIA 2400", "marca": "SIEMENS", "codigo_ubicacion": 101, "codigo_responsable": 210}

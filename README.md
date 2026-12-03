@@ -1,3 +1,9 @@
+# Cabecera e integrantes del grupo.
+# 1. ____________________________________
+# 2. ____________________________________
+# 3. ____________________________________
+
+
 # Gestión de infraestructura de una IPS
 
 Aplicación de consola modular para gestionar equipos, responsables y ubicaciones en MongoDB Atlas.
@@ -33,21 +39,38 @@ Cada módulo se mantiene por debajo de 200 líneas para facilitar su lectura.
 
 ## Instalación y ejecución
 
-1. Instale Python 3.10 o superior.
-2. Abra una terminal en la raíz del proyecto y cree un entorno virtual: `python -m venv .venv`.
-3. Active el entorno virtual en PowerShell: `.\.venv\Scripts\Activate.ps1`. En macOS o Linux, use `source .venv/bin/activate`.
-4. Instale las dependencias dentro del entorno virtual: `python -m pip install -r requirements.txt`. No las instale en el Python global; si usa una instalación administrada por `uv`, puede crear el entorno con `uv venv .venv` y luego instalar con `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.
-5. En VS Code, seleccione el intérprete `.venv\Scripts\python.exe` mediante **Python: Select Interpreter**. Así el editor ejecutará el proyecto con las dependencias instaladas en ese entorno.
-6. Asegúrese de que exista un archivo `.env` en la raíz del proyecto con la variable `MONGODB_URI` y el URI de conexión a MongoDB, por ejemplo: `MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/...`. `persistencia/configuracion.py` lee esta variable directamente del archivo; no se requiere `python-dotenv`. No comparta el `.env` ni lo incluya en el ZIP.
-7. Ejecute `python seed_data.py` para cargar los responsables y ubicaciones desde `datos_iniciales/responsables.json` y `datos_iniciales/ubicaciones.json`, y luego importar los equipos desde los archivos `.txt`, `.json` y `.csv` de `equipos/`.
-8. Ejecute `python main.py` para iniciar la aplicación. Si MongoDB no está disponible, se usarán los archivos de `datos_locales/`.
+1. Instale Python 3.10 o superior desde [python.org](https://www.python.org/downloads/). En Windows, marque la opción para agregar Python al `PATH` durante la instalación.
+2. Abra una terminal en la carpeta raíz del proyecto e instale PyMongo:
 
-Si PowerShell bloquea la activación del entorno virtual, puede ejecutar directamente `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` y `.\.venv\Scripts\python.exe main.py` sin activarlo.
+   ```powershell
+   python -m pip install pymongo
+   ```
 
-La base se llama `ips_infraestructura`. Los códigos de responsables y ubicaciones de los catálogos coinciden con las referencias de los archivos dentro de `equipos/`. La carga conserva los registros existentes y agrega solo los faltantes; si el número de activo ya existe, lo informa sin duplicarlo.
+   También puede instalarlo con `python -m pip install -r requirements.txt`.
+3. Cree o edite el archivo `.env` en la raíz del proyecto y coloque la URI de su propia base de datos MongoDB Atlas:
 
-Al iniciar, la aplicación sincroniza una copia local en `datos_locales/`: equipos en `equipos.txt` (JSON por línea), responsables en `responsables.json` y ubicaciones en `ubicaciones.csv`. Si MongoDB no está disponible, usa esos archivos como almacenamiento para las operaciones CRUD. Cuando MongoDB está disponible, las operaciones exitosas se guardan también en la copia local.
+   ```text
+   MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/...
+   ```
 
+   Reemplace los valores de ejemplo por los datos de su cuenta. La base de datos utilizada por el proyecto se llama `ips_infraestructura`. No comparta el archivo `.env` ni lo incluya en el ZIP.
+4. Con una conexión a internet disponible y la URI configurada, ejecute la carga inicial:
+
+   ```powershell
+   python seed_data.py
+   ```
+
+   Este paso carga responsables y ubicaciones desde `datos_iniciales/` e importa los equipos desde `equipos/`. La carga conserva los registros existentes y agrega solo los faltantes; si un número de activo ya existe, lo informa sin duplicarlo.
+5. Inicie la aplicación:
+
+   ```powershell
+   python main.py
+   ```
+
+Al iniciar, la aplicación mantiene una copia local en `datos_locales/`. MongoDB requiere PyMongo, una URI válida y acceso a internet para ejecutar `seed_data.py` y trabajar con la base de datos.
 ## Archivo de entrega ZIP
 
-Al preparar el ZIP, excluya `.env` y `.venv` para no incluir credenciales ni el entorno local. El archivo `.env` se necesita en la raíz del proyecto para ejecutarlo localmente; quien reciba una copia del proyecto debe configurar su propio URI.
+Al preparar el ZIP, excluya `.env` para no incluir credenciales. El archivo `.env` se necesita en la raíz del proyecto para ejecutarlo localmente; quien reciba una copia del proyecto debe configurar su propio URI.
+
+
+
